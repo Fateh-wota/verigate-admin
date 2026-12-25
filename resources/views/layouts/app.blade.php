@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,16 +18,16 @@
                 </div>
                 <div>
                     <div class="font-headline text-title-lg">VeriGate</div>
-                    <div class="text-label-md text-light-on-surface-variant">Admin Console</div>
+                    <div class="text-label-md text-light-on-surface-variant">Panel Admin</div>
                 </div>
             </div>
 
             <nav class="flex flex-col gap-gutter-xs">
                 @foreach ([
                     ['dashboard', 'dashboard', 'Dashboard'],
-                    ['employees.index', 'qr_code_2', 'Employees & QR'],
-                    ['recap.index', 'assessment', 'Attendance Recap'],
-                    ['settings.edit', 'settings', 'Network & Shift Settings'],
+                    ['employees.index', 'qr_code_2', 'Karyawan & QR'],
+                    ['recap.index', 'assessment', 'Rekap Absensi'],
+                    ['settings.edit', 'settings', 'Pengaturan'],
                 ] as [$route, $icon, $label])
                     <a href="{{ $route ? route($route) : '#' }}"
                         class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-label-lg {{ $route && request()->routeIs($route) ? 'bg-light-surface-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low' }}">
@@ -42,7 +42,7 @@
             <span class="text-label-lg truncate">{{ auth()->user()->name }}</span>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" title="Logout" class="cursor-pointer text-light-on-surface-variant">
+                <button type="submit" title="Keluar" class="cursor-pointer text-light-on-surface-variant">
                     <span class="material-symbols-outlined">logout</span>
                 </button>
             </form>

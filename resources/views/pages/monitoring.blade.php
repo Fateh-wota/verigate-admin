@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Real-Time Attendance Monitoring')
+@section('title', 'Pemantauan Absensi')
 
 @section('actions')
     <form method="GET" action="{{ route('dashboard') }}">
@@ -16,10 +16,10 @@
     $late = $logs->where('status', 'LATE')->count();
     $rate = $total ? round($present / $total * 100, 1) : 0;
     $cards = [
-        ['Total Employees', $total, 'groups', "+$newThisMonth this month", 'bg-light-surface-container-low text-light-primary'],
-        ['Present', $present, 'how_to_reg', "$rate% rate", 'bg-light-success-container text-light-on-success-container'],
-        ['Late Check-ins', $late, 'schedule', sprintf('%+d vs previous day', $late - $lateYesterday), 'bg-light-warning-container text-light-on-warning-container'],
-        ['Absent', max($total - $present, 0), 'person_off', 'Belum absen', 'bg-light-error-container text-light-on-error-container'],
+        ['Total Karyawan', $total, 'groups', "+$newThisMonth bulan ini", 'bg-light-surface-container-low text-light-primary'],
+        ['Hadir', $present, 'how_to_reg', "$rate% hadir", 'bg-light-success-container text-light-on-success-container'],
+        ['Terlambat', $late, 'schedule', sprintf('%+d dari hari sebelumnya', $late - $lateYesterday), 'bg-light-warning-container text-light-on-warning-container'],
+        ['Belum Hadir', max($total - $present, 0), 'person_off', 'Belum absen', 'bg-light-error-container text-light-on-error-container'],
     ];
 @endphp
 
@@ -43,16 +43,16 @@
 <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm overflow-hidden">
     <div class="p-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
         <h2 class="font-headline text-headline-md">
-            Attendance Logs
-            <span class="ml-gutter-sm rounded-full bg-light-surface-container text-light-primary px-gutter-sm py-gutter-xs text-label-md">{{ $present }} shown</span>
+            Riwayat Absensi
+            <span class="ml-gutter-sm rounded-full bg-light-surface-container text-light-primary px-gutter-sm py-gutter-xs text-label-md">{{ $present }} data</span>
         </h2>
         <div class="flex flex-wrap gap-gutter-sm">
-            <input id="log-search" type="search" placeholder="Search employee or ID..."
+            <input id="log-search" type="search" placeholder="Cari nama atau ID..."
                 class="w-64 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md">
             <select id="status-filter" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm text-label-lg">
-                <option value="all">All Statuses</option>
-                <option value="ON_TIME">On Time</option>
-                <option value="LATE">Late</option>
+                <option value="all">Semua Status</option>
+                <option value="ON_TIME">Tepat Waktu</option>
+                <option value="LATE">Terlambat</option>
             </select>
         </div>
     </div>
@@ -61,7 +61,7 @@
         <table class="w-full text-left">
             <thead class="bg-light-surface-container-low text-label-md text-light-on-surface-variant">
                 <tr>
-                    @foreach (['Employee Name & ID', 'Check-in', 'Check-out', 'Verification', 'Status'] as $head)
+                    @foreach (['Nama & ID Karyawan', 'Masuk', 'Pulang', 'Verifikasi', 'Status'] as $head)
                         <th class="px-gutter-md py-gutter-md">{{ $head }}</th>
                     @endforeach
                 </tr>
@@ -85,7 +85,7 @@
                         <td class="px-gutter-md py-gutter-md text-label-md">QR + PIN</td>
                         <td class="px-gutter-md py-gutter-md">
                             <span class="rounded-full px-gutter-md py-gutter-xs text-label-md whitespace-nowrap {{ $log->status === 'LATE' ? 'bg-light-warning-container text-light-on-warning-container' : 'bg-light-success-container text-light-on-success-container' }}">
-                                {{ $log->status === 'LATE' ? 'Late' : 'On Time' }}
+                                {{ $log->status === 'LATE' ? 'Terlambat' : 'Tepat Waktu' }}
                             </span>
                         </td>
                     </tr>

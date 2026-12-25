@@ -21,7 +21,7 @@
 
     <main class="grid lg:grid-cols-[2fr_1fr] gap-gutter-lg p-page-margin items-start">
         <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col items-center gap-gutter-md">
-            <h1 class="font-headline text-headline-md">Employee QR Check-In</h1>
+            <h1 class="font-headline text-headline-md">Absensi QR Karyawan</h1>
             <div id="reader" class="w-full max-w-xl overflow-hidden rounded-xl"></div>
             <p id="info" class="text-title-md text-center">Arahkan QR ke kamera</p>
 
@@ -33,7 +33,7 @@
                         <button type="button" data-key="{{ $key }}" class="h-11 cursor-pointer rounded-md bg-light-surface-container-low text-title-md">{{ $key }}</button>
                     @endforeach
                 </div>
-                <button class="cursor-pointer rounded-md bg-light-primary-container text-light-on-primary-container py-gutter-md text-label-lg">Confirm Attendance</button>
+                <button class="cursor-pointer rounded-md bg-light-primary-container text-light-on-primary-container py-gutter-md text-label-lg">Konfirmasi Absen</button>
             </form>
         </section>
 

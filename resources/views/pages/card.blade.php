@@ -11,7 +11,7 @@
 </head>
 <body>
     <div class="card">
-        <strong>VERIGATE ID PASS</strong>
+        <strong>KARTU ABSEN VERIGATE</strong>
         <div>{!! \SimpleSoftwareIO\QrCode\Facades\QrCode::size(200)->margin(2)->generate($employee->qr_token) !!}</div>
         <h3>{{ $employee->name }}</h3>
         <div>{{ $employee->nik }} · {{ $employee->department }}</div>

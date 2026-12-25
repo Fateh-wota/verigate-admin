@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Portal — Smart Attendance</title>
+    <title>Portal Admin — VeriGate</title>
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -21,8 +21,8 @@
                     </svg>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
-                    <h1 class="font-headline text-headline-md">Admin Portal — Smart Attendance</h1>
-                    <p class="text-body-md text-light-on-surface-variant">Sign in with your administrator credentials</p>
+                    <h1 class="font-headline text-headline-md">Portal Admin — VeriGate</h1>
+                    <p class="text-body-md text-light-on-surface-variant">Masuk dengan akun administrator</p>
                 </div>
             </header>
 
@@ -36,11 +36,11 @@
                 </label>
 
                 <div class="flex flex-col gap-gutter-xs">
-                    <label for="login-password" class="font-label text-label-md">Password</label>
+                    <label for="login-password" class="font-label text-label-md">Kata Sandi</label>
                     <div class="relative flex items-center">
-                        <input id="login-password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"
+                        <input id="login-password" type="password" name="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"
                             class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-11 py-gutter-sm text-body-md placeholder:text-light-outline focus:border-light-primary focus:outline-none">
-                        <button id="toggle-password-btn" type="button" aria-label="Show password"
+                        <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi"
                             class="absolute right-2 w-8 h-8 rounded-md inline-flex items-center justify-center cursor-pointer text-light-on-surface-variant hover:bg-light-surface-container-low">
                             <span id="toggle-password-icon" class="material-symbols-outlined" style="font-size: 18px" aria-hidden="true">visibility</span>
                         </button>
@@ -52,7 +52,7 @@
                 @enderror
 
                 <button type="submit" class="w-full mt-gutter-xs cursor-pointer bg-light-primary-container hover:bg-light-primary text-light-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded-md shadow-sm transition-colors">
-                    Sign In
+                    Masuk
                 </button>
             </form>
         </section>
@@ -71,7 +71,7 @@
             const show = input.type === 'password';
             input.type = show ? 'text' : 'password';
             icon.textContent = show ? 'visibility_off' : 'visibility';
-            button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            button.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
         });
     </script>
 </body>
