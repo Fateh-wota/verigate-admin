@@ -1,9 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap');
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../views';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-light-primary: #0037B0;
+    --color-light-primary-container: #1D4ED8;
+    --color-light-on-primary-container: #FFFFFF;
+    --color-light-surface: #F8F9FF;
+    --color-light-surface-container-lowest: #FFFFFF;
+    --color-light-surface-container-low: #EFF4FF;
+    --color-light-surface-container: #E6EEFF;
+    --color-light-on-surface: #0D1C2E;
+    --color-light-on-surface-variant: #434655;
+    --color-light-outline: #747686;
+    --color-light-outline-variant: #C4C5D7;
+    --color-light-error: #BA1A1A;
+    --color-light-error-container: #FFDAD6;
+    --color-light-on-error-container: #93000A;
+    --color-light-success-container: #C5FFCA;
+    --color-light-on-success-container: #00210A;
+    --color-light-warning-container: #FFDBCA;
+    --color-light-on-warning-container: #331200;
+
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 40px;
+    --spacing-page-margin: 24px;
+
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    --font-headline: 'Red Hat Text', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-label: 'Instrument Sans', sans-serif;
+    --font-mono: 'Source Code Pro', monospace;
+
+    --text-display-lg: 40px;
+    --text-display-lg--line-height: 46px;
+    --text-display-lg--font-weight: 700;
+    --text-headline-md: 20px;
+    --text-headline-md--line-height: 28px;
+    --text-headline-md--font-weight: 600;
+    --text-title-lg: 18px;
+    --text-title-lg--line-height: 24px;
+    --text-title-lg--font-weight: 600;
+    --text-title-md: 16px;
+    --text-title-md--line-height: 22px;
+    --text-title-md--font-weight: 600;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--font-weight: 600;
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--font-weight: 600;
 }
