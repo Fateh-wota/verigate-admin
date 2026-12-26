@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Kiosk Absensi — VeriGate</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body class="min-h-screen bg-light-surface text-light-on-surface font-body">
     <header class="flex items-center justify-between bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md">
-        <div class="font-headline text-title-lg">VeriGate</div>
+        <img src="{{ asset('images/asabri.png') }}" alt="ASABRI" class="h-10 w-auto">
         <div class="text-center">
             <div id="clock" class="font-mono text-headline-md"></div>
             <div class="text-body-md text-light-on-surface-variant">{{ now()->translatedFormat('l, d F Y') }}</div>
@@ -69,6 +70,18 @@
         tick();
         setInterval(tick, 1000);
 
+        function takePhoto() {
+            const video = document.querySelector('#reader video');
+            if (!video || !video.videoWidth) return '';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 480;
+            canvas.height = Math.round(480 * video.videoHeight / video.videoWidth);
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            return canvas.toDataURL('image/jpeg', 0.7);
+        }
+
         function reset() {
             clearTimeout(timer);
             token = null;
@@ -81,7 +94,7 @@
             if (token) return;
             token = text;
             form.classList.remove('hidden');
-            info.textContent = 'QR terbaca, masukkan PIN';
+            info.textContent = 'Masukkan PIN. Foto Anda akan diambil.';
             pin.focus();
             timer = setTimeout(reset, 20000);
         }).catch(() => info.textContent = 'Kamera tidak bisa dibuka. Cek izin kamera.');
@@ -106,7 +119,7 @@
                         'Accept': 'application/json',
                         'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
                     },
-                    body: JSON.stringify({ token, pin: pin.value }),
+                    body: JSON.stringify({ token, pin: pin.value, photo: takePhoto() }),
                 });
                 info.textContent = (await res.json()).message;
             } catch {

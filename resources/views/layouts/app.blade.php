@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') — VeriGate Admin</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -13,18 +14,16 @@
     <aside class="w-64 shrink-0 h-screen sticky top-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between">
         <div class="flex flex-col gap-gutter-xl">
             <div class="flex items-center gap-gutter-sm">
-                <div class="w-9 h-9 rounded-md bg-light-primary-container text-white flex items-center justify-center">
-                    <span class="material-symbols-outlined">verified_user</span>
-                </div>
-                <div>
-                    <div class="font-headline text-title-lg">VeriGate</div>
-                    <div class="text-label-md text-light-on-surface-variant">Panel Admin</div>
-                </div>
+                <div class="flex flex-col gap-gutter-xs">
+    <img src="{{ asset('images/asabri.png') }}" alt="ASABRI" class="w-40 h-auto">
+    <div class="text-label-md text-light-on-surface-variant">Panel Admin</div>
+</div>
             </div>
 
             <nav class="flex flex-col gap-gutter-xs">
                 @foreach ([
                     ['dashboard', 'dashboard', 'Dashboard'],
+                    ['corrections.index', 'edit_calendar', 'Koreksi Absensi'],
                     ['employees.index', 'qr_code_2', 'Karyawan & QR'],
                     ['recap.index', 'assessment', 'Rekap Absensi'],
                     ['settings.edit', 'settings', 'Pengaturan'],

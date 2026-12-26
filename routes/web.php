@@ -38,3 +38,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/recap', [\App\Http\Controllers\RecapController::class, 'index'])->name('recap.index');
     Route::get('/recap/export', [\App\Http\Controllers\RecapController::class, 'export'])->name('recap.export');
 });
+
+Route::get('/attendances/{attendance}/photo/{type}', function (\App\Models\Attendance $attendance, string $type) {
+    $path = $type === 'in' ? $attendance->check_in_photo : $attendance->check_out_photo;
+    $disk = \Illuminate\Support\Facades\Storage::disk('local');
+    abort_unless($path && $disk->exists($path), 404);
+
+    return $disk->response($path);
+})->middleware('auth')->whereIn('type', ['in', 'out'])->name('attendances.photo');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/corrections', [\App\Http\Controllers\CorrectionController::class, 'index'])->name('corrections.index');
+    Route::post('/corrections/{employee}', [\App\Http\Controllers\CorrectionController::class, 'save'])->name('corrections.save');
+});

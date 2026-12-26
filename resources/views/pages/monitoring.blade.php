@@ -42,10 +42,7 @@
 
 <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm overflow-hidden">
     <div class="p-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
-        <h2 class="font-headline text-headline-md">
-            Riwayat Absensi
-            <span class="ml-gutter-sm rounded-full bg-light-surface-container text-light-primary px-gutter-sm py-gutter-xs text-label-md">{{ $present }} data</span>
-        </h2>
+        <h2 class="font-headline text-headline-md">Riwayat Absensi</h2>
         <div class="flex flex-wrap gap-gutter-sm">
             <input id="log-search" type="search" placeholder="Cari nama atau ID..."
                 class="w-64 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md">
@@ -68,12 +65,16 @@
             </thead>
             <tbody class="divide-y divide-light-outline-variant">
                 @forelse ($logs as $log)
-                    <tr class="log-row hover:bg-light-surface-container-low" data-name="{{ strtolower($log->employee->name . ' ' . $log->employee->nik) }}" data-status="{{ $log->status }}">
+                    <tr class="log-row" data-name="{{ strtolower($log->employee->name . ' ' . $log->employee->nik) }}" data-status="{{ $log->status }}">
                         <td class="px-gutter-md py-gutter-md">
                             <div class="flex items-center gap-gutter-md">
-                                <span class="w-11 h-11 rounded-md bg-light-surface-container text-light-primary flex items-center justify-center text-title-md">
-                                    {{ strtoupper(mb_substr($log->employee->name, 0, 1)) }}
-                                </span>
+                                @if ($log->check_in_photo)
+                                    <a href="{{ route('attendances.photo', [$log, 'in']) }}" target="_blank">
+                                        <img src="{{ route('attendances.photo', [$log, 'in']) }}" alt="Foto masuk" class="w-11 h-11 rounded-md object-cover">
+                                    </a>
+                                @else
+                                    <span class="w-11 h-11 rounded-md bg-light-surface-container flex items-center justify-center">—</span>
+                                @endif
                                 <div>
                                     <div class="text-title-md">{{ $log->employee->name }}</div>
                                     <div class="text-label-md text-light-on-surface-variant">{{ $log->employee->nik }} · {{ $log->employee->department }}</div>
@@ -81,8 +82,15 @@
                             </div>
                         </td>
                         <td class="px-gutter-md py-gutter-md font-mono text-body-md">{{ $log->check_in_time->format('H:i') }}</td>
-                        <td class="px-gutter-md py-gutter-md font-mono text-body-md">{{ $log->check_out_time?->format('H:i') ?? '—' }}</td>
-                        <td class="px-gutter-md py-gutter-md text-label-md">QR + PIN</td>
+                        <td class="px-gutter-md py-gutter-md font-mono text-body-md">
+                            {{ $log->check_out_time?->format('H:i') ?? '—' }}
+                            @if ($log->check_out_photo)
+                                <a href="{{ route('attendances.photo', [$log, 'out']) }}" target="_blank" class="text-light-primary">foto</a>
+                            @endif
+                        </td>
+                        <td class="px-gutter-md py-gutter-md">
+                            {{ $log->correction_note ? 'Dikoreksi admin' : 'QR + PIN' }}
+                        </td>
                         <td class="px-gutter-md py-gutter-md">
                             <span class="rounded-full px-gutter-md py-gutter-xs text-label-md whitespace-nowrap {{ $log->status === 'LATE' ? 'bg-light-warning-container text-light-on-warning-container' : 'bg-light-success-container text-light-on-success-container' }}">
                                 {{ $log->status === 'LATE' ? 'Terlambat' : 'Tepat Waktu' }}
@@ -90,7 +98,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-gutter-md py-section text-center text-body-md text-light-on-surface-variant">Belum ada absensi pada tanggal ini.</td></tr>
+                    <tr><td colspan="5" class="px-gutter-md py-section text-center text-body-md">Belum ada absensi pada tanggal ini.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Admin — VeriGate</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -14,12 +15,7 @@
         <section class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-lg p-gutter-xl flex flex-col gap-gutter-lg">
 
             <header class="flex flex-col items-center text-center gap-gutter-md">
-                <div class="w-12 h-12 rounded-lg bg-light-primary-container flex items-center justify-center shadow-sm">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-                        <path d="M9 12.2L11.2 14.4L15.5 9.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
+                <img src="{{ asset('images/asabri.png') }}" alt="ASABRI" class="w-48 h-auto">
                 <div class="flex flex-col gap-gutter-xs">
                     <h1 class="font-headline text-headline-md">Portal Admin — VeriGate</h1>
                     <p class="text-body-md text-light-on-surface-variant">Masuk dengan akun administrator</p>

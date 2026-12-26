@@ -8,6 +8,8 @@ use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\IpUtils;
 
 class KioskController extends Controller
@@ -18,9 +20,7 @@ class KioskController extends Controller
 
         $recent = Attendance::with('employee')
             ->where('date', today()->toDateString())
-            ->latest('updated_at')
-            ->take(5)
-            ->get();
+            ->latest('updated_at')->take(5)->get();
 
         return view('pages.kiosk', compact('recent'));
     }
@@ -28,7 +28,11 @@ class KioskController extends Controller
     public function store(Request $request)
     {
         $this->checkDevice($request);
-        $data = $request->validate(['token' => 'required|string', 'pin' => 'required|digits:4']);
+        $data = $request->validate([
+            'token' => 'required|string',
+            'pin' => 'required|digits:4',
+            'photo' => 'required|string|starts_with:data:image/jpeg;base64,|max:700000',
+        ]);
 
         $employee = Employee::where('qr_token', $data['token'])->where('is_active', true)->first();
         if (! $employee) {
@@ -59,6 +63,7 @@ class KioskController extends Controller
                 'employee_id' => $employee->id,
                 'date' => $now->toDateString(),
                 'check_in_time' => $now,
+                'check_in_photo' => $this->savePhoto($data['photo']),
                 'ip_address' => $request->ip(),
                 'status' => $status,
             ]);
@@ -68,11 +73,26 @@ class KioskController extends Controller
         } elseif ($attendance->check_in_time->diffInMinutes($now) < config('attendance.min_checkout_minutes')) {
             $message = 'Sudah absen masuk';
         } else {
-            $attendance->update(['check_out_time' => $now]);
+            $attendance->update([
+                'check_out_time' => $now,
+                'check_out_photo' => $this->savePhoto($data['photo']),
+            ]);
             $message = 'Absen pulang tercatat';
         }
 
         return response()->json(['message' => "$employee->name: $message"]);
+    }
+
+    private function savePhoto(string $photo): string
+    {
+        $binary = base64_decode(Str::after($photo, ','), true);
+        $info = $binary ? @getimagesizefromstring($binary) : false;
+        abort_unless($info && $info['mime'] === 'image/jpeg', 422, 'Foto tidak valid.');
+
+        $path = 'snapshots/' . Str::uuid() . '.jpg';
+        Storage::disk('local')->put($path, $binary);
+
+        return $path;
     }
 
     private function checkDevice(Request $request): void
