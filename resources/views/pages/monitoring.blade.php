@@ -19,7 +19,7 @@
         ['Total Karyawan', $total, 'groups', "+$newThisMonth bulan ini", 'bg-light-surface-container-low text-light-primary'],
         ['Hadir', $present, 'how_to_reg', "$rate% hadir", 'bg-light-success-container text-light-on-success-container'],
         ['Terlambat', $late, 'schedule', sprintf('%+d dari hari sebelumnya', $late - $lateYesterday), 'bg-light-warning-container text-light-on-warning-container'],
-        ['Belum Hadir', max($total - $present, 0), 'person_off', 'Belum absen', 'bg-light-error-container text-light-on-error-container'],
+        ['Belum Hadir', max($total - $present - $onLeave, 0), 'person_off', "$onLeave izin/sakit/cuti", 'bg-light-error-container text-light-on-error-container'],
     ];
 @endphp
 

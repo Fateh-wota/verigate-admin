@@ -24,6 +24,7 @@
                 @foreach ([
                     ['dashboard', 'dashboard', 'Dashboard'],
                     ['corrections.index', 'edit_calendar', 'Koreksi Absensi'],
+                    ['leaves.index', 'event_busy', 'Izin & Cuti'],
                     ['employees.index', 'qr_code_2', 'Karyawan & QR'],
                     ['recap.index', 'assessment', 'Rekap Absensi'],
                     ['settings.edit', 'settings', 'Pengaturan'],

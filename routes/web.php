@@ -51,3 +51,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/corrections', [\App\Http\Controllers\CorrectionController::class, 'index'])->name('corrections.index');
     Route::post('/corrections/{employee}', [\App\Http\Controllers\CorrectionController::class, 'save'])->name('corrections.save');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/leaves', [\App\Http\Controllers\LeaveController::class, 'index'])->name('leaves.index');
+    Route::post('/leaves', [\App\Http\Controllers\LeaveController::class, 'store'])->name('leaves.store');
+    Route::delete('/leaves/{leave}', [\App\Http\Controllers\LeaveController::class, 'destroy'])->name('leaves.destroy');
+});
