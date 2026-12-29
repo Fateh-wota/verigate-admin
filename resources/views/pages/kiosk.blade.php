@@ -106,6 +106,16 @@
             else if (pin.value.length < 4) pin.value += key;
         }));
 
+                const thanks = new Audio("{{ asset('sounds/terima-kasih.mp3') }}");
+
+        function sayThanks() {
+            thanks.play().catch(() => {
+                const voice = new SpeechSynthesisUtterance('Terima kasih');
+                voice.lang = 'id-ID';
+                speechSynthesis.speak(voice);
+            });
+        }
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             clearTimeout(timer);
@@ -122,6 +132,7 @@
                     body: JSON.stringify({ token, pin: pin.value, photo: takePhoto() }),
                 });
                 info.textContent = (await res.json()).message;
+                if (res.ok) sayThanks();
             } catch {
                 info.textContent = 'Gagal terhubung ke server.';
             }
