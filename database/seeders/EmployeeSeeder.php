@@ -13,7 +13,6 @@ class EmployeeSeeder extends Seeder
         $employees = [
             ['PKL-001', 'Akhtar Fatih Rasyad', 'PKL', '1111'],
             ['PKL-002', 'Novrila Aulia Zahrin', 'PKL', '2222'],
-            ['FIN-001', 'Moniqa', 'Staf Finance', '3333'],
         ];
 
         foreach ($employees as [$nik, $name, $department, $pin]) {
