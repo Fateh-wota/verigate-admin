@@ -22,13 +22,13 @@ class DashboardController extends Controller
         return view('pages.monitoring', [
             'date' => $date,
             'logs' => $logs,
-            'total' => Employee::where(fn ($query) => $query
-                    ->where('is_active', true)->whereDate('created_at', '<=', $day))
+            'total' => Employee::where(fn($query) => $query
+                ->where('is_active', true)->whereDate('created_at', '<=', $day))
                 ->orWhereIn('id', $present)->count(),
-            'onLeave' => Leave::where('start_date', '<=', $day)
-                ->where('end_date', '>=', $day)
+            'onLeave' => Leave::whereDate('start_date', '<=', $day)
+                ->whereDate('end_date', '>=', $day)
                 ->whereNotIn('employee_id', $present)
-                ->whereHas('employee', fn ($query) => $query
+                ->whereHas('employee', fn($query) => $query
                     ->where('is_active', true)->whereDate('created_at', '<=', $day))
                 ->count(),
             'newThisMonth' => Employee::where('created_at', '>=', now()->startOfMonth())->count(),

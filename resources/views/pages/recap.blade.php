@@ -22,6 +22,21 @@
     <button formaction="{{ route('recap.export') }}" class="cursor-pointer bg-white border border-light-outline-variant rounded-md px-gutter-lg py-gutter-sm text-label-lg">Export CSV</button>
 </form>
 
+<section class="bg-white border border-light-outline-variant rounded-xl p-gutter-lg overflow-x-auto">
+    <table class="w-full text-left text-body-md">
+        <thead><tr><th>Nama</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Cuti</th></tr></thead>
+        <tbody>
+            @foreach ($summary as $row)
+                <tr class="border-t border-light-outline-variant">
+                    @foreach ($row as $value)
+                        <td class="py-gutter-sm">{{ $value }}</td>
+                    @endforeach
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</section>
+
 <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg overflow-x-auto">
     <table class="w-full text-left text-body-md">
         <thead>
